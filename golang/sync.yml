@@ -8,6 +8,8 @@
 #   service:  deployable service (Debian maintainer scripts, OpenTelemetry env example).
 #             Tools such as chat-migration-cli set it to false.
 #   releases: release branches and backports. Tools without release lines set it to false.
+#   library:  repository with its own CI, such as webitel-go-kit: gets only the lint config.
+#             Set service and releases to false along with it.
 #
 # build.crypto:    uses github.com/webitel/crypto: bakes in the Webitel key dir; depends on
 #                  webitel-cryptoctl when go.mod requires github.com/webitel/webitel-cryptoctl/schema.
@@ -18,6 +20,7 @@ defaults:
   branch: main
   service: true
   releases: true
+  library: false
   run:
     - name: server
   build:
@@ -37,25 +40,31 @@ defaults:
 files:
   - source: golang/workflows/workflow.yml.njk
     dest: .github/workflows/workflow.yml
+    when: '!library'
 
   - source: golang/workflows/pull-request.yml.njk
     dest: .github/workflows/pull-request.yml
+    when: '!library'
 
   - source: golang/workflows/vulncheck.yml.njk
     dest: .github/workflows/vulncheck.yml
+    when: '!library'
 
   - source: golang/configs/.gitignore
     dest: .gitignore
+    when: '!library'
 
   - source: golang/.idea
     dest: .idea
     header: false
+    when: '!library'
 
   - source: golang/.vscode
     dest: .vscode
     header: false
     exclude: |
       launch.json.njk
+    when: '!library'
 
   - source: golang/.vscode/launch.json.njk
     dest: .vscode/launch.json
@@ -64,21 +73,26 @@ files:
 
   - source: golang/configs/.editorconfig
     dest: .editorconfig
+    when: '!library'
 
   - source: golang/configs/dependabot.yml
     dest: .github/dependabot.yml
+    when: '!library'
 
   - source: golang/configs/.golangci.yaml
     dest: .golangci.yaml
 
   - source: common/workflows/dependabot-auto-merge.yml
     dest: .github/workflows/dependabot-auto-merge.yml
+    when: '!library'
 
   - source: common/workflows/codeql-scheduled.yml.njk
     dest: .github/workflows/codeql-scheduled.yml
+    when: '!library'
 
   - source: common/workflows/cleanup-artifacts.yml.njk
     dest: .github/workflows/cleanup-artifacts.yml
+    when: '!library'
 
   - source: golang/configs/.env.otel.example
     dest: .env.otel.example
@@ -418,6 +432,11 @@ repos:
         src=deploy/systemd/webitel-fts.service dst=/etc/systemd/system/webitel-fts.service type=config
         src=mapping/ dst=/usr/share/webitel/webitel-fts/mapping
         src=.env.example dst=/etc/default/webitel-fts type=config mode=0640
+
+  webitel/webitel-go-kit:
+    library: true
+    service: false
+    releases: false
 
   webitel/webitel-kb:
     name: webitel-kb
