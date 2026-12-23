@@ -386,6 +386,8 @@ repos:
     name: webitel-audit
     run:
       - name: server
+      - name: migrate
+        oneshot: true
     build:
       binary-name: webitel-audit
       ldflags: |
