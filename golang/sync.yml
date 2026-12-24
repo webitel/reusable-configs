@@ -237,12 +237,13 @@ repos:
       - name: migrate
         oneshot: true
     build:
+      crypto: true
       binary-name: webitel-im-account
       ldflags: |
         -s -w
-        -X github.com/webitel/im-account-service/internal/domain/model.Commit=${{ needs.prepare.outputs.commit }}
-        -X github.com/webitel/im-account-service/internal/domain/model.CommitDate=${{ needs.prepare.outputs.commit-timestamp }}
-        -X github.com/webitel/im-account-service/internal/domain/model.Branch=${{ needs.prepare.outputs.branch }}
+        -X github.com/webitel/im-account-service/cmd.branch=${{ needs.prepare.outputs.branch }}
+        -X github.com/webitel/im-account-service/cmd.commit=${{ needs.prepare.outputs.commit }}
+        -X github.com/webitel/im-account-service/cmd.buildTimestamp=${{ needs.prepare.outputs.commit-timestamp }}
       package-contents: |
         src=deploy/systemd/webitel-im-account.service dst=/etc/systemd/system/webitel-im-account.service type=config
 
