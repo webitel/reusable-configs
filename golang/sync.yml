@@ -237,6 +237,7 @@ repos:
       - name: migrate
         oneshot: true
     build:
+      crypto: true
       binary-name: webitel-im-account
       ldflags: |
         -s -w
