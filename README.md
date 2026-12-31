@@ -9,7 +9,7 @@ Workflows and configs shared by Webitel repositories. Each stack directory is sy
 | `golang/` | Go services and tools |
 | `python/` | Python services |
 | `node/` | Front-end applications |
-| `clang/` | FreeSWITCH modules, PostgreSQL extensions |
+| `clang/` | FreeSWITCH and its modules, PostgreSQL extensions |
 | `common/` | Files shared by several stacks |
 
 A new stack is a new directory with a `sync.yml`; the sync workflow picks it up without changes.
