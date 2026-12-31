@@ -8,10 +8,12 @@
 #   freeswitch: FreeSWITCH module (freeswitch/ workflows).
 #   postgres:   PostgreSQL extension (postgres/ workflows).
 #   public:     name of the public mirror repository; adds its public-trigger workflow.
+#   releases:   release branches and backports. Repositories without release lines set it to false.
 
 defaults:
   version: v2
   branch: main
+  releases: true
 
 files:
   - source: clang/workflows/freeswitch/workflow.yml.njk
@@ -20,15 +22,18 @@ files:
 
   - source: common/workflows/backport-trigger.yml.njk
     dest: .github/workflows/backport-trigger.yml
+    when: releases
 
   - source: common/workflows/backport.yml.njk
     dest: .github/workflows/backport.yml
+    when: releases
 
   - source: common/workflows/cleanup-artifacts.yml.njk
     dest: .github/workflows/cleanup-artifacts.yml
 
   - source: clang/workflows/release-branch.yml
     dest: .github/workflows/release-branch.yml
+    when: releases
 
   - source: clang/workflows/freeswitch/public-trigger.yml.njk
     dest: .github/workflows/public-trigger.yml
@@ -51,6 +56,9 @@ files:
       - public
 
 repos:
+  webitel/freeswitch:
+    releases: false
+
   webitel/freeswitch-mod-amd:
     name: freeswitch-mod-amd
     build:
